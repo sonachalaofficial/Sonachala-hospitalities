@@ -34,59 +34,77 @@ export default function Home() {
   return (
     <>
       {/* ════════ HERO ════════ */}
-      <section className="relative flex min-h-screen items-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src={heroImg}
-            alt="Luxury hotel suite"
-            className="h-full w-full object-cover animate-slow-zoom"
-          />
-          <div className="absolute inset-0 gradient-hero-overlay" />
-          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-background to-transparent" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-7xl px-6 pt-28 pb-20">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-1.5 text-xs uppercase tracking-[0.25em] text-white/90 animate-fade-up">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary-soft" />
-              Premium Hospitality Supplier · India
-            </span>
-            <h1 className="mt-8 text-balance text-5xl font-medium leading-[1.05] text-white md:text-7xl lg:text-8xl animate-fade-up">
-              Elevating Hospitality
-              <br />
-              <span className="italic text-primary-soft">Experiences</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-balance text-base text-white/80 md:text-lg leading-relaxed animate-fade-up">
-              Sonachala Hospitalities delivers luxury hotel linens, premium guest
-              amenities, and customized hospitality solutions for hotels, resorts,
-              and institutions across India.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-4 animate-fade-up">
-              <Link to="/products" className="pill-btn gradient-emerald text-primary-foreground px-8 py-3.5">
-                Explore Products <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link to="/contact" className="pill-btn bg-white/90 text-primary hover:bg-white px-8 py-3.5">
-                Get a Quote
-              </Link>
+      <section className="relative flex min-h-screen overflow-hidden">
+  {/* Background */}
+  <div className="absolute inset-0">
+    <img
+      src={heroImg}
+      alt="Luxury hotel suite"
+      className="h-full w-full object-cover animate-slow-zoom"
+    />
+    <div className="absolute inset-0 gradient-hero-overlay" />
+    <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-background to-transparent" />
+  </div>
+
+  {/* Hero Content */}
+  <div className="relative z-10 w-full px-6 md:px-12 lg:px-20 xl:px-28 pt-28 pb-20 text-left">
+    <div className="max-w-3xl">
+      <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-1.5 text-xs uppercase tracking-[0.25em] text-white/90 animate-fade-up">
+        <span className="h-1.5 w-1.5 rounded-full bg-primary-soft" />
+        Premium Hospitality Supplier · India
+      </span>
+
+      <h1 className="mt-8 text-5xl font-medium leading-[1.05] text-white md:text-7xl lg:text-8xl animate-fade-up">
+        Elevating Hospitality
+        <br />
+        <span className="italic text-primary-soft">Experiences</span>
+      </h1>
+
+      <p className="mt-6 max-w-xl text-base text-white/80 md:text-lg leading-relaxed animate-fade-up">
+        Sonachala Hospitalities delivers luxury hotel linens, premium guest
+        amenities, and customized hospitality solutions for hotels, resorts,
+        and institutions across India.
+      </p>
+
+      {/* Buttons */}
+      <div className="mt-10 flex flex-wrap items-center gap-4 animate-fade-up">
+        <Link
+          to="/products"
+          className="pill-btn gradient-emerald text-primary-foreground px-8 py-3.5"
+        >
+          Explore Products
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+
+        <Link
+          to="/contact"
+          className="pill-btn bg-white/90 text-primary hover:bg-white px-8 py-3.5"
+        >
+          Get a Quote
+        </Link>
+      </div>
+
+      {/* Stats */}
+      <div className="mt-16 flex flex-wrap gap-x-12 gap-y-4 animate-fade-up">
+        {[
+          { n: 10, suffix: "+", label: "Years Expertise" },
+          { n: 4000, suffix: "+", label: "Clients Served" },
+          { n: 100, suffix: "+", label: "Team Members" },
+          { n: 50, suffix: "+", label: "Custom Solutions" },
+        ].map((s) => (
+          <div key={s.label}>
+            <div className="font-display text-3xl text-white">
+              <Counter to={s.n} suffix={s.suffix} />
+            </div>
+            <div className="mt-1 text-xs uppercase tracking-[0.2em] text-white/60">
+              {s.label}
             </div>
           </div>
-          {/* Stats bar */}
-          <div className="mt-16 flex flex-wrap gap-x-12 gap-y-4 animate-fade-up">
-            {[
-              { n: 10, suffix: "+", label: "Years Expertise" },
-              { n: 4000, suffix: "+", label: "Clients Served" },
-              { n: 100, suffix: "+", label: "Team Members" },
-              { n: 50, suffix: "+", label: "Custom Solutions" },
-            ].map((s) => (
-              <div key={s.label}>
-                <div className="font-display text-3xl text-white">
-                  <Counter to={s.n} suffix={s.suffix} />
-                </div>
-                <div className="mt-1 text-xs uppercase tracking-[0.2em] text-white/60">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
 
       {/* ════════ ABOUT PREVIEW ════════ */}
       <section className="relative py-28 md:py-36 gradient-section-alt overflow-hidden">

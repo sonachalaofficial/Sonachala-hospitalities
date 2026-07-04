@@ -8,6 +8,7 @@ import {
   Linkedin,
   Youtube,
 } from "lucide-react";
+import navlogo from "../../assets/images/logo.png";
 
 const quickLinks = [
   { label: "Home", path: "/" },
@@ -36,10 +37,14 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-2.5 group">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full gradient-emerald font-display text-xl text-white group-hover:scale-105 transition-transform">
-                S
+              <img
+                src={navlogo}
+                alt="Sonachala Square"
+                className="h-auto w-16 rounded-xl"
+              />
+              <span className="font-bold" style={{ color: "#228161", fontSize: "1rem" }}>
+                Sonachala <br/>Hospitalities
               </span>
-              <span className="font-display text-xl text-white">Sonachala Hospitalities</span>
             </Link>
             <p className="mt-5 max-w-sm text-sm text-white/50 leading-relaxed">
               A leading hospitality supplier specializing in luxury hotel linens,
